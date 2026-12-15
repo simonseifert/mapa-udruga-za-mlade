@@ -39,7 +39,9 @@ WordPress 6.5 ili noviji, PHP 8.1 ili noviji s proširenjima zip i SimpleXML.
 
 ## Dokumentacija
 
-Tehnička dokumentacija i Priručnik za urednike i administratore predani su uz rješenje (PDF i DOCX).
+- [Tehnička dokumentacija](docs/tehnicka-dokumentacija.md): arhitektura, instalacija, baza, sigurnost, sigurnosne kopije, izgradnja
+- [Priručnik za urednike i administratore](docs/prirucnik-za-urednike.md)
+- [Izvještaj o pristupačnosti](docs/izvjestaj-o-pristupacnosti.md) (WCAG 2.2 AA)
 
 ## Licenca
 
