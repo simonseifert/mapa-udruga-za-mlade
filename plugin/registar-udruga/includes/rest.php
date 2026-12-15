@@ -76,10 +76,27 @@ final class RUD_REST {
 			$r = new WP_REST_Response( null, 304 );
 		} else {
 			$r = new WP_REST_Response( json_decode( $json, true ), 200 );
+			self::gzip();
 		}
 		$r->header( 'ETag', $etag );
 		$r->header( 'Cache-Control', RUD_Preview::locked() ? 'private, no-store' : 'public, max-age=60' );
 		return $r;
+	}
+
+	/**
+	 * Sažimanje odgovora u PHP-u (gzip), za poslužitelje bez mod_deflate: podaci s oko 180 KB padaju na oko 30 KB.
+	 * ob_gzhandler sam provjerava Accept-Encoding i postavlja Vary; preskače se ako sažimanje već radi nešto drugo.
+	 */
+	public static function gzip() {
+		if ( headers_sent() || ! function_exists( 'ob_gzhandler' ) || ini_get( 'zlib.output_compression' ) ) {
+			return;
+		}
+		foreach ( ob_list_handlers() as $h ) {
+			if ( false !== stripos( $h, 'gz' ) || false !== stripos( $h, 'zlib' ) ) {
+				return;
+			}
+		}
+		ob_start( 'ob_gzhandler' );
 	}
 
 	public static function brojac( WP_REST_Request $req ) {

@@ -153,6 +153,7 @@ final class RUD_Frontend {
 		header( 'Content-Type: text/html; charset=utf-8' );
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+		RUD_REST::gzip();
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- predložak iz plugina, umetnute vrijednosti su escapane
 	}
 }

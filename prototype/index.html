@@ -7,10 +7,12 @@
 <title>Mapa udruga za mlade | Grad Rijeka</title>
 <link rel="preload" href="/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/shared/tokens.css">
-<link rel="stylesheet" href="/vendor/maplibre-gl.css">
-<script src="/vendor/maplibre-gl.js" defer></script>
-<script src="/vendor/pmtiles.js" defer></script>
-<script src="/vendor/basemaps.js" defer></script>
+<link rel="preload" href="/vendor/maplibre-gl.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/vendor/maplibre-gl.css"></noscript>
+<!-- skripte karte su async: popis udruga se prikazuje bez čekanja na kartu (spore veze) -->
+<script src="/vendor/maplibre-gl.js" async></script>
+<script src="/vendor/pmtiles.js" async></script>
+<script src="/vendor/basemaps.js" async></script>
 <script src="/shared/store.js" data-base="/"></script>
 <script>try{const a=JSON.parse(localStorage.getItem('rud:a11y')||'{}');const c=document.documentElement.classList;if(a.fs)c.add('a-fs'+a.fs);['hc','ul','rd','rm','cur'].forEach(k=>a[k]&&c.add('a-'+k));}catch(e){}</script>
 <style>
@@ -621,7 +623,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35)}
 .tag{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:var(--r);background:var(--mist);font-size:14px;font-weight:500;line-height:1.25}
 .clist{list-style:none;margin:6px 0 0;padding:0}
 .clist li+li{border-top:1px solid var(--line)}
-.clist a,.clist .nolink{display:grid;grid-template-columns:72px minmax(0,1fr) 16px;gap:10px;align-items:center;padding:11px 0;text-decoration:none}
+.clist a,.clist .nolink{display:grid;grid-template-columns:86px minmax(0,1fr) 16px;gap:10px;align-items:center;padding:11px 0;text-decoration:none}
 .clist a:hover .v{color:var(--deep)}
 .clist .k{font-size:14px;font-weight:500;color:var(--grey)}
 .clist .v{font-size:15.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
@@ -767,6 +769,20 @@ html.a-hc .clist :is(a,.nolink){box-shadow:inset 0 0 0 1.5px #000}
 a.tag{color:inherit;text-decoration:none}
 a.tag:hover{text-decoration:underline;text-underline-offset:3px;background:#dceefa}
 a.tag:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* visoki kontrast: odabrano "Sve" na crnom zaglavlju mora biti vidljivo */
+html.a-hc .hero #allbar[aria-pressed="true"],html.a-hc .hero #allbar[aria-pressed="true"]:hover{background:#ffe600;color:#000;box-shadow:inset 0 0 0 2px #000}
+html.a-hc .hero #allbar[aria-pressed="true"] .n{color:#000}
+/* fokus tipkovnicom na karti je vidljiv */
+.maplibregl-canvas:focus-visible{outline:3px solid var(--ink)!important;outline-offset:-3px}
+@media (max-width:759px){
+  /* otvoren list na mobitelu: gumb za kartu preko ekrana ne smije stajati preko naslova popisa */
+  #split.sheet-full #stagebtn{visibility:hidden}
+  /* izbornik na mobitelu: prikazuje se samo poveznica na drugu stranicu (Otvoreni podaci ili Udruge) */
+  .tnav{display:flex!important;margin-left:auto}
+  .tnav a[aria-current],.tnav a.ext{display:none}
+  .tnav a{padding:0 10px;font-size:14px;border-left:0}
+  .top-in .a11y-btn{margin-left:8px}
+}
 </style>
 </head>
 <body>
@@ -1093,7 +1109,7 @@ function renderHome(s){
   <section id="rezultati" aria-labelledby="h-res">
     <div class="split" id="split">
       <div class="field mapsearch">${ICON_SEARCH}<label class="sr" for="q">Traži udrugu</label>
-        <input id="q" type="search" placeholder="Naziv, aktivnost ili ključna riječ" autocomplete="off" value="${esc(s.q)}"></div>
+        <input id="q" type="search" placeholder="${innerWidth < 380 ? 'Naziv ili ključna riječ' : 'Naziv, aktivnost ili ključna riječ'}" autocomplete="off" value="${esc(s.q)}"></div>
       <button type="button" class="pill btn-f" id="open-f" aria-haspopup="dialog">${ICON_FILTER}<span class="flbl">Filteri</span> <span class="num" id="nf" hidden></span></button>
       <button type="button" class="pill stagebtn" id="stagebtn"></button>
       <div class="listcol" id="listcol">
@@ -1112,7 +1128,7 @@ function renderHome(s){
           <div class="mapzone" role="group" aria-label="Područje karte">
             <button type="button" id="z-ri">Rijeka</button><button type="button" id="z-pgz">Cijela županija</button>
           </div>
-          <p class="mapnote" id="mapnote" aria-live="polite"></p>
+          <p class="mapnote" id="mapnote"></p>
         </div>
       </div>
     </div>
@@ -1236,6 +1252,7 @@ function setDetent(d){
   detent = d;
   placeSheet(sheetSizes()[d]);
   l.classList.toggle('at-full', d === 'full');
+  $('#split').classList.toggle('sheet-full', d === 'full');
   $('#grab').setAttribute('aria-expanded', String(d === 'full'));
   if(d !== 'full') $('#lbody').scrollTop = 0;
 }
@@ -1305,7 +1322,7 @@ function update(s, opts = {}){
   const rh = $('#rhead');
   rh.className = 'rhead';
   $('#h-res').textContent = title;
-  $('#count').textContent = R.length ? `${udr(R.length)} za tebe` : 'Nema udruga za ovaj odabir';
+  $('#count').textContent = R.length ? `${udr(R.length)} za tebe` : '0 udruga';
   if(opts.animate && !mqReduced.matches){ rh.classList.remove('wipe'); void rh.offsetWidth; rh.classList.add('wipe'); }
 
   // stanja gumba
@@ -1338,7 +1355,7 @@ function update(s, opts = {}){
   renderRows(R);
   const tail = $('#tail');
   if(!R.length){
-    tail.innerHTML = `<div class="empty"><p class="caps">Ništa za ovaj odabir</p><p>Probaj maknuti koji filter ili upiši kraću riječ. Pretraga radi i bez kvačica, pa „veslacki” pronalazi „Veslački”.</p><button type="button" class="pill dark" id="clr2">Očisti sve filtere</button></div>`;
+    tail.innerHTML = `<div class="empty"><p class="caps">${s.q && !nFilters(s) ? `Nema rezultata za „${esc(s.q)}”` : 'Nema udruga za ovaj odabir'}</p><p>Probaj maknuti koji filter ili upiši kraću riječ. Pretraga radi i bez kvačica, pa „veslacki” pronalazi „Veslački”.</p><button type="button" class="pill dark" id="clr2">Očisti sve filtere</button></div>`;
     $('#clr2').addEventListener('click', clearAll);
   } else tail.innerHTML = '';
 
@@ -1416,7 +1433,10 @@ function mapStyle(){
   if(!protocolAdded){ maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile); protocolAdded = true; }
   /* dvije podloge: pgz (županija, puna razina detalja) preko okolica (šire područje, grublje), da oko županije nikad ne ostane prazna siva površina */
   const flavor = basemaps.namedFlavor('light');
-  const pgz = basemaps.layers('protomaps', flavor, { lang:'hr' }), oko = basemaps.layers('okolica', flavor, { lang:'hr' });
+  /* kurziv (nazivi voda) piše se uspravnim fontom: jedan font manje za preuzeti (oko 200 KB na sporoj vezi) */
+  const noItal = l => (l.layout && Array.isArray(l.layout['text-font']) && l.layout['text-font'].some(f => /Italic/.test(f)))
+    ? Object.assign({}, l, { layout: Object.assign({}, l.layout, { 'text-font': l.layout['text-font'].map(f => f.replace('Italic', 'Regular')) }) }) : l;
+  const pgz = basemaps.layers('protomaps', flavor, { lang:'hr' }).map(noItal), oko = basemaps.layers('okolica', flavor, { lang:'hr' }).map(noItal);
   const isPlace = l => /^places/.test(l.id);
   const okoLayer = l => { const o = Object.assign({}, l, { id:'oko-' + l.id }); if(l.type === 'symbol' && !isPlace(l)) o.maxzoom = 12; return o; };
   return { version:8, glyphs:'/basemap/fonts/{fontstack}/{range}.pbf', sprite: location.origin + '/basemap/sprites/v4/light',
@@ -1518,7 +1538,7 @@ function openPopup(id){
   /* anchor je stalno 'bottom': MapLibre inače prebacuje oblačić ispod oznake kad nema mjesta, pa pomak karte skače natrag */
   popup = new maplibregl.Popup({ offset: 14, maxWidth: '300px', focusAfterOpen: false, anchor: 'bottom' })
     .setLngLat([it.lng, it.lat])
-    .setHTML(`<div class="pp"><b>${esc(it.name)}</b><span>${esc(it.opcina || '')}${SHOW_AGE && ageTxt(it) ? ', ' + esc(ageTxt(it)) + ' god.' : ''}</span><a class="pill dark" href="#/udruga/${encodeURIComponent(it.slug)}" data-pop="${it.id}">Otvori profil</a></div>`)
+    .setHTML(`<div class="pp"><b>${esc(it.name)}</b><span>${[it.opcina ? esc(it.opcina) : '', SHOW_AGE && ageTxt(it) ? esc(ageTxt(it)) + ' god.' : ''].filter(Boolean).join(', ')}</span><a class="pill dark" href="#/udruga/${encodeURIComponent(it.slug)}" data-pop="${it.id}">Otvori profil</a></div>`)
     .addTo(map);
   popup.on('close', () => { if(selId === id){ selId = null; paintSel(); } $$('#list .row.is-sel').forEach(r => r.classList.remove('is-sel')); });
   const a = popup.getElement().querySelector('[data-pop]');
@@ -1582,7 +1602,7 @@ function openSheet(){
     const c = tally(g);
     const opts = g.key === 'opcina' ? OPCINE.map(o => [o, o]) : DB.sifrarnik[g.list].map(o => [o.key, o.label]);
     return `<fieldset><legend>${esc(g.legend)}</legend><div class="opts">${opts.map(([v, l]) => `
-      <label><input type="checkbox" name="${g.key}" value="${esc(v)}"${cur[g.key].includes(v) ? ' checked' : ''}><span>${esc(l)} <i>${c[v] || 0}</i></span></label>`).join('')}</div></fieldset>`;
+      <label><input type="checkbox" name="${g.key}" value="${esc(v)}"${cur[g.key].includes(v) ? ' checked' : ''}><span>${esc(l)} <i aria-hidden="true">${c[v] || 0}</i><span class="sr">, ${udr(c[v] || 0)}</span></span></label>`).join('')}</div></fieldset>`;
   };
   b.innerHTML = GROUPS.filter(g => g.key !== 'dob' || SHOW_AGE).map(grp).join('');
   const dlg = $('#sheet');
@@ -1629,7 +1649,7 @@ function routeProfile(slug){
   const logo = safeImg(it.logo), cover = safeImg(it.naslovna);
   const showMap = J.karta && it.lat != null && it.lng != null;
   const tagGroup = (title, field, list, extra = '') => it[field].length
-    ? `<h3>${title}</h3><div class="tags">${it[field].map(k => { const g = GROUPS.find(x => x.field === field); return g && LBL[list][k] && !(g.key === 'dob' && !SHOW_AGE) ? `<a class="tag" href="#/?${g.key}=${encodeURIComponent(k)}">${esc(LBL[list][k])}<span class="sr">, prikaži sve takve udruge na karti</span></a>` : `<span class="tag">${esc(LBL[list][k] || k)}</span>`; }).join('')}</div>${extra}` : '';
+    ? `<h3>${title}</h3><div class="tags">${it[field].map(k => { const g = GROUPS.find(x => x.field === field); return g && LBL[list][k] && !(g.key === 'dob' && !SHOW_AGE) ? `<a class="tag" href="#/?${g.key}=${encodeURIComponent(k)}">${esc(LBL[list][k])}</a>` : `<span class="tag">${esc(LBL[list][k] || k)}</span>`; }).join('')}</div>${extra}` : '';
 
   main.innerHTML = `
   <article aria-labelledby="h-prof">
@@ -1642,7 +1662,7 @@ function routeProfile(slug){
         ${logo ? `<div class="plogo"><img src="${esc(logo)}" alt="${esc(it.logoAlt || ('Logotip udruge ' + it.name))}"></div>` : ''}
         <div>
           <h1 class="caps ${lc}" id="h-prof" tabindex="-1">${esc(it.name)}</h1>
-          <p class="pmeta"><b>${esc(it.opcina || '')}</b>${SHOW_AGE && ageTxt(it) ? ' · ' + esc(ageTxt(it)) + ' god.' : ''} · Ažurirano ${esc(date)} · Podatke provjerava Grad Rijeka</p>
+          <p class="pmeta">${[it.opcina ? `<b>${esc(it.opcina)}</b>` : '', SHOW_AGE && ageTxt(it) ? esc(ageTxt(it)) + ' god.' : ''].filter(Boolean).map(x => x + ' · ').join('')}Ažurirano ${esc(date)} · Podatke provjerava Grad Rijeka</p>
         </div>
       </div>
     </div></header>

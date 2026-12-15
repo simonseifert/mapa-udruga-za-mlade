@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Registar udruga za mlade
  * Description:       Javni registar udruga za mlade Grada Rijeke: karta, popis, filtri i profili, te uređivanje udruga u administraciji WordPressa.
- * Version:           0.1.9
+ * Version:           0.1.11
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Medusa Technologies
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RUD_VERSION', '0.1.9' );
+define( 'RUD_VERSION', '0.1.11' );
 define( 'RUD_FILE', __FILE__ );
 define( 'RUD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RUD_URL', plugin_dir_url( __FILE__ ) );

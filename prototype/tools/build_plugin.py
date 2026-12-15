@@ -62,4 +62,41 @@ for f in ['pgz.pmtiles', 'okolica.pmtiles']:
         print('preskačem', f, '(nema ga u prototype/basemap; karta se prenosi kao .rudk)'); continue
     if not b.exists() or b.stat().st_size != a.stat().st_size or b.stat().st_mtime < a.stat().st_mtime:
         shutil.copy2(a, b)
+# Spore veze: unaprijed sažete kopije (.gz) skripti i stilova karte + .htaccess koji ih šalje kad preglednik prihvaća gzip.
+# Za poslužitelje bez mod_deflate (maplibre 1 MB -> 270 KB). Samo FileInfo direktive, pa nema greške 500 ako mod nedostaje.
+import gzip as _gz
+for f in (PLUGIN / 'vendor').rglob('*'):
+    if f.suffix in ('.js', '.css'):
+        f.with_name(f.name + '.gz').write_bytes(_gz.compress(f.read_bytes(), 9, mtime=0))
+(PLUGIN / 'vendor' / '.htaccess').write_text("""# Unaprijed sažete datoteke (.gz) i predmemorija za statične datoteke dodatka.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -s
+RewriteRule ^(.+)\\.(js|css)$ $1.$2.gz [L,E=no-gzip:1]
+</IfModule>
+<IfModule mod_mime.c>
+<FilesMatch "\\.js\\.gz$">
+ForceType text/javascript
+</FilesMatch>
+<FilesMatch "\\.css\\.gz$">
+ForceType text/css
+</FilesMatch>
+AddEncoding gzip .gz
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\\.(js|css)(\\.gz)?$">
+Header append Vary Accept-Encoding
+Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+<FilesMatch "\\.woff2$">
+Header set Cache-Control "public, max-age=31536000"
+</FilesMatch>
+</IfModule>
+""")
+# bez popisa datoteka u mapama dodatka i kad poslužitelj ima uključen Indexes
+for d in ['', 'includes', 'assets', 'public', 'vendor', 'vendor/fonts', 'shared', 'basemap']:
+    q = PLUGIN / d
+    if q.is_dir() and not (q / 'index.php').exists():
+        (q / 'index.php').write_text('<?php\n// Silence is golden.\n')
 print('ok', PLUGIN / 'public' / 'app.html', len(out), 'B')

@@ -1,6 +1,6 @@
 # Tehnička dokumentacija: Registar udruga za mlade
 
-**Dodatak (WordPress plugin):** `registar-udruga`, verzija 0.1.9 (13. prosinca 2026.)
+**Dodatak (WordPress plugin):** `registar-udruga`, verzija 0.1.11 (15. prosinca 2026.)
 **Namjena dokumenta:** predaja Gradu Rijeci prema Zahtjevu v2, točka 10.3 (izvorni kod, baza i njezina struktura, konfiguracija, migracijske i deployment skripte, dokumentacija, neovisnost o jednom dobavljaču) i točka 9.3 (sigurnosne kopije i oporavak).
 **Čitatelji:** informatička služba Grada i svaka buduća stručna osoba ili tvrtka koja preuzima održavanje.
 
@@ -69,6 +69,8 @@ Dodatak ne ovisi o drugim dodacima (ni Elementor, ni ACF, ni plaćeni dodaci) ni
 3. Karta se učitava iz `basemap/pgz.pmtiles` i `basemap/okolica.pmtiles`; preglednik traži samo potrebne dijelove datoteke (HTTP Range). Fontovi oznaka (`basemap/fonts/`), sprite (`basemap/sprites/`) i fontovi sučelja (`vendor/fonts/`) također su lokalni.
 4. Otvaranje profila i prikaz na karti javljaju se brojaču (`/brojac`), bez kolačića i bez spremanja IP adrese.
 5. Bez JavaScripta stranica sadrži `<noscript>` popis udruga (ili profil), pa je sadržaj dostupan i tražilicama.
+
+**Brzina na sporim vezama (od verzije 0.1.10).** Skripte karte učitavaju se asinkrono, pa se popis udruga prikazuje bez čekanja na kartu. Stranicu registra i odgovor `/podaci` dodatak sam sažima (gzip u PHP-u) kad preglednik to prihvaća, a preskače to ako sažimanje već radi poslužitelj. Za skripte i stilove u `vendor/` paket sadrži unaprijed sažete kopije (`.gz`), koje šalje `vendor/.htaccess` (Apache, `mod_rewrite` i `mod_mime`; `mod_headers` dodaje `Cache-Control`); bez tih modula poslužuju se obične datoteke. Na 3G vezi (1,6 Mbit/s) tekst je vidljiv za oko 2 s, a jedno otvaranje prenosi oko 1,2 MB. Ako se poslužitelj promijeni na nginx, `.htaccess` se ne čita: tada uključiti `gzip_static on;` za tu mapu.
 
 ### 1.4 Zahtjevi prema trećim stranama
 
@@ -559,7 +561,7 @@ Samostalno automatsko ažuriranje dodatka iz repozitorija ili s vanjskog posluž
 
 - **Deaktivacija** ne briše ništa (osvježava samo pravila prepisivanja).
 - **Brisanje dodatka** u WordPressu zadano **zadržava sve podatke** (udruge, šifrarnike, opcije, tablicu `rud_log`, ulogu i ovlasti), da registar Grada ne nestane slučajno.
-- Samo ako je administrator uključio **Postavke > Brisanje dodatka > "Pri brisanju dodatka obriši i sve podatke registra"** (opcija `rud_obrisi_pri_deinstalaciji`, zadano isključeno), brisanje dodatka briše: udruge i njihova polja, pojmove `rud_*` i njihovu metu, opcije i privremene podatke `rud_*`, korisničku metu `rud_*`, tablicu `rud_log`, ulogu `rud_urednik` i ovlasti. Slike u medijskoj knjižnici ostaju. Povratka nema; prije toga napraviti potpuni izvoz (Izvoz) i kopiju baze.
+- Samo ako je administrator uključio **Postavke > Brisanje dodatka > "Pri brisanju dodatka obrišu se i svi podaci registra"** (opcija `rud_obrisi_pri_deinstalaciji`, zadano isključeno), brisanje dodatka briše: udruge i njihova polja, pojmove `rud_*` i njihovu metu, opcije i privremene podatke `rud_*`, korisničku metu `rud_*`, tablicu `rud_log`, ulogu `rud_urednik` i ovlasti. Slike u medijskoj knjižnici ostaju. Povratka nema; prije toga napraviti potpuni izvoz (Izvoz) i kopiju baze.
 - Probni rad (ništa ne mijenja, ispisuje što bi bilo obrisano): `wp eval 'print_r(RUD_Uninstall::run(true));'`
 
 ---
@@ -599,6 +601,7 @@ Pokretanje: `python3 prototype/tools/build_plugin.py` (Python 3, bez dodatnih pa
 1. Čita `prototype/index.html` i zamjenjuje: `<meta name="robots" ...>` s `{{ROBOTS}}`; putanje `/vendor/...` i `/shared/tokens.css` s `{{BASE}}vendor/...`; skriptu `store.js` s `{{CFG}}` i `store-wp.js`; putanje glifova i sprite s `RUD_CFG.base + 'basemap/...'`; poveznicu `/admin/` s `{{ADMIN}}`; dodaje učitavanje boja i kratkih naziva interesa iz šifrarnika. Svaka zamjena ima očekivani broj pojavljivanja; ako se ne podudara, skripta staje s porukom (zaštita od tihe pogreške). Zatim provjerava da nisu ostale apsolutne putanje.
 2. Zapisuje `plugin/registar-udruga/public/app.html`.
 3. Kopira `prototype/vendor` u `plugin/registar-udruga/vendor`, `shared/tokens.css`, te `basemap/fonts` i `basemap/sprites`; datoteke `pgz.pmtiles` i `okolica.pmtiles` kopira samo ako su nove ili promijenjene (velike su).
+4. Za svaku `.js` i `.css` datoteku u `vendor/` zapisuje sažetu kopiju `.gz`, zapisuje `vendor/.htaccess` i prazne `index.php` u mape dodatka (da poslužitelj ne prikazuje popis datoteka).
 
 Napomena: skripta zamjenjuje `store.js` datotekom `public/store-wp.js` (koja je u repozitoriju dodatka i čita podatke s REST-a).
 
@@ -664,7 +667,7 @@ Isti popis je u datoteci `plugin/registar-udruga/LICENCE-TRECIH-STRANA.txt` u ma
 | Sprite karte (`v4`) | iz `protomaps/basemaps-assets` | MIT (izvedeno iz tangrams/icons) | `basemap/sprites/` |
 | Podaci karte (OpenStreetMap) | izvadci iz kolovoza i studenoga 2026 | Open Database License (ODbL) 1.0, © OpenStreetMap contributors | `basemap/pgz.pmtiles`, `basemap/okolica.pmtiles` |
 | Natural Earth | u sastavu podloge Protomaps | javno vlasništvo | `basemap/*.pmtiles` |
-| Dodatak `registar-udruga` | 0.1.9 | GPL-2.0-or-later (zaglavlje dodatka) | cijeli dodatak (osim gore navedenih komponenti) |
+| Dodatak `registar-udruga` | 0.1.11 | GPL-2.0-or-later (zaglavlje dodatka) | cijeli dodatak (osim gore navedenih komponenti) |
 
 Obveze:
 - **OpenStreetMap (ODbL):** na karti mora biti vidljiva atribucija "© OpenStreetMap" (s poveznicom na https://www.openstreetmap.org/copyright). Javna stranica i administracijska karta je prikazuju. Ne uklanjati. Koordinate udruga dobivene geokodiranjem pri migraciji potječu iz OpenStreetMap podataka (Nominatim) i podliježu istim uvjetima atribucije.

@@ -1,6 +1,6 @@
 # Registar udruga za mlade: priručnik za urednike i administratore
 
-Za osoblje Grada Rijeke koje vodi registar. Priručnik vrijedi za inačicu dodatka 0.1.9 (13. prosinca 2026.).
+Za osoblje Grada Rijeke koje vodi registar. Priručnik vrijedi za inačicu dodatka 0.1.11 (15. prosinca 2026.).
 
 Sve slike u ovom priručniku nalaze se u mapi `slike/`. Na slikama nema lozinki.
 
@@ -509,7 +509,7 @@ Prvi redak (jedan od prvih deset redaka) mora imati stupac čije ime sadrži **N
 
 1. Kliknite **Odaberi datoteku** i odaberite je.
 2. Po želji označite dvije opcije:
-   - **Nove udruge odmah objavi**: bez ove kvačice nove udruge se spremaju kao nacrti za provjeru.
+   - **Nove udruge objavljuju se odmah**: bez ove kvačice nove udruge se spremaju kao nacrti za provjeru.
    - **Prazna ćelija u tablici briše postojeći podatak**: bez ove kvačice prazna ćelija ostavlja postojeći podatak.
 3. Kliknite **Prikaži pregled**.
 
@@ -664,11 +664,11 @@ Kvačica **Na naslovnici ove stranice**: registar je početna stranica. Ako je i
 
 ### Zapis aktivnosti: koliko dugo se čuva
 
-Polje **Zapis aktivnosti čuvaj ... mjeseci**: **0** znači zauvijek (zadano). Ako upišete broj veći od 0, zapisi stariji od toga brišu se svaki dan, a brisanje se upiše u zapis. Preporuka je ostaviti 0 dok Grad ne odredi rok čuvanja.
+Polje **Zapis aktivnosti čuva se ... mjeseci**: **0** znači zauvijek (zadano). Ako upišete broj veći od 0, zapisi stariji od toga brišu se svaki dan, a brisanje se upiše u zapis. Preporuka je ostaviti 0 dok Grad ne odredi rok čuvanja.
 
 ### Brisanje dodatka: ostavite isključeno
 
-Kvačica **Pri brisanju dodatka obriši i sve podatke registra** je **zadano isključena i treba ostati isključena**.
+Kvačica **Pri brisanju dodatka obrišu se i svi podaci registra** je **zadano isključena i treba ostati isključena**.
 
 - Isključeno: ako se dodatak u WordPressu ikad obriše (npr. nenamjerno), svi podaci ostaju u bazi i registar se može vratiti.
 - Uključeno: brisanje dodatka **trajno briše** sve udruge, šifrarnike, postavke, zapis aktivnosti i ulogu Urednik registra, **bez povratka**. Slike u medijskoj knjižnici ostaju.

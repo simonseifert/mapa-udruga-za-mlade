@@ -1,6 +1,6 @@
 # Mapa udruga za mlade (Registar udruga za mlade)
 
-Dodatak za WordPress: javni registar udruga za mlade Grada Rijeke s kartom, filtrima, profilima udruga i otvorenim podacima, te administracija za urednike. Verzija 0.1.9.
+Dodatak za WordPress: javni registar udruga za mlade Grada Rijeke s kartom, filtrima, profilima udruga i otvorenim podacima, te administracija za urednike. Verzija 0.1.11.
 
 ## Sadržaj
 
@@ -39,9 +39,7 @@ WordPress 6.5 ili noviji, PHP 8.1 ili noviji s proširenjima zip i SimpleXML.
 
 ## Dokumentacija
 
-- [Tehnička dokumentacija](docs/tehnicka-dokumentacija.md): arhitektura, instalacija, baza, sigurnost, sigurnosne kopije, izgradnja
-- [Priručnik za urednike i administratore](docs/prirucnik-za-urednike.md)
-- [Izvještaj o pristupačnosti](docs/izvjestaj-o-pristupacnosti.md) (WCAG 2.2 AA)
+Tehnička dokumentacija i Priručnik za urednike i administratore predani su uz rješenje (PDF i DOCX).
 
 ## Licenca
 

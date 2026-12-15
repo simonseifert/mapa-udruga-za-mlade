@@ -2,7 +2,7 @@
 
 **Digitalni registar udruga za mlade, Grad Rijeka / Savjet mladih Grada Rijeke**
 
-Datum procjene: 20. studenoga 2026. Podloga: Zahtjev v2, točka 8. (Dizajn i digitalna pristupačnost). Predmet procjene: dodatak Registar udruga, verzija 0.1.3, testna instalacija, stanje podataka od 20. studenoga 2026. (216 javno objavljenih udruga). Izmjene sučelja u verzijama 0.1.6 (28. 11.) , 0.1.7, 0.1.8 i 0.1.9 (13. 12.), napravljene na zahtjev naručitelja, ponovno su provjerene automatiziranom provjerom (axe) i tipkovnicom; promjene su upisane uz kriterij 2.5.7 i u popis testiranja čitačem zaslona.
+Datum procjene: 20. studenoga 2026. Podloga: Zahtjev v2, točka 8. (Dizajn i digitalna pristupačnost). Predmet procjene: dodatak Registar udruga, verzija 0.1.3, testna instalacija, stanje podataka od 20. studenoga 2026. (216 javno objavljenih udruga). Izmjene sučelja u verzijama 0.1.6 (28. 11.) , 0.1.7, 0.1.8 i 0.1.9 (13. 12.) te 0.1.10 i 0.1.11 (15. 12.), napravljene na zahtjev naručitelja, ponovno su provjerene automatiziranom provjerom (axe) i tipkovnicom; promjene su upisane uz kriterij 2.5.7 i u popis testiranja čitačem zaslona.
 
 ## 1. Sažetak
 
@@ -240,8 +240,9 @@ Napomena: ova stranica trenutno nema stranicu Izjave o pristupačnosti. Odlukom 
 
 **Status: NIJE PROVEDENO. Ovaj odjeljak je protokol koji treba ispuniti prije primopredaje.** Do ispunjenja ne smije se tvrditi da je sustav testiran čitačima zaslona. Dosadašnja provjera ograničena je na stablo pristupačnosti u pregledniku (uloge, nazivi, stanja, naslovi, orijentiri), koje ne zamjenjuje stvarno slušanje izlaza čitača.
 
-**Što je pregledom stabla pristupačnosti već uočeno i treba potvrditi u čitaču:**
-* Dvije žive regije (`#count` i `#mapnote`) obje se mogu oglasiti pri promjeni filtra, što može dati dvostruku obavijest.
+**Automatizirani prolaz stablom pristupačnosti u WebKitu (pogon Safarija, isti izvor podataka koji koristi VoiceOver), 15. prosinca 2026., verzija 0.1.11:** naslovnica, filtrirani prikaz, dijalog Filteri, profil, nepostojeći profil, Otvoreni podaci i dijalog Pristupačnost, na 390 i 1440 px. Nijedan gumb, poveznica, slika ni polje bez naziva; jedan h1 po stranici i logičan redoslijed naslova; dijalozi imaju nazive; stanja "pritisnuto" i "proširen/skupljen" su postavljena; redoslijed tipke Tab prati vizualni redoslijed. Ispravljeno u 0.1.11: broj rezultata oglašava se jednom (bilješka ispod karte više nije živa regija), a brojevi u Filterima čitaju se s jedinicom ("15 do 18, 198 udruga" umjesto "15 do 18 198"); oznake na profilu više ne ponavljaju skriveni tekst. Ovo nije zamjena za slušanje stvarnog čitača.
+
+**Što treba potvrditi u čitaču:**
 * Izgovor hrvatskog teksta u retku popisa ("Dob: 15–30 god., Putovanja i razmjene") i naziva kartica ("Sport, 92 udruge").
 * Skok fokusa u skočni prozor nakon "Na karti" i povratak fokusa na gumb nakon Esc.
 * Ponašanje karte (platno s ulogom "region") u načinu pregledavanja.
@@ -255,7 +256,7 @@ Popunjavaju se: čitač i preglednik (u zaglavlju svake kopije tablice), datum, 
 | 1 | Otvoriti naslovnicu | Čita se naslov stranice, jedan h1 "Pronađi udrugu"; orijentiri (zaglavlje, navigacija, glavni sadržaj, podnožje) dostupni popisom orijentira | | |
 | 2 | Poveznica "Preskoči na sadržaj" i "Preskoči na kartu" | Obje dostupne na početku; fokus prelazi na glavni sadržaj odnosno kartu | | |
 | 3 | Pretraga: upisati pojam | Polje se najavljuje kao "Traži udrugu, polje za pretragu"; nakon upisa čita se promjena broja rezultata jednom (bez udvostručenja) | | |
-| 4 | Pretraga bez rezultata | Čita se "Nema udruga za ovaj odabir" | | |
+| 4 | Pretraga bez rezultata | Čita se "0 udruga"; ispod popisa "Nema rezultata za „pojam”" | | |
 | 5 | Kartice interesa: odabrati "Sport" | Najavljuju se kao gumb, "pritisnuto"; razumljiv naziv i broj; broj rezultata se objavljuje | | |
 | 6 | Otvoriti Filtere | Dijalog se najavljuje s nazivom "Filteri"; fokus unutar dijaloga; skupine označene (fieldset, legend); potvrdni okviri imaju nazive | | |
 | 7 | Odabrati filter u dijalogu | Objavljuje se novi broj rezultata (regija statusa) | | |

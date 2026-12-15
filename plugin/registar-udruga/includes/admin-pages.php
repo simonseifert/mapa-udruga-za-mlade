@@ -81,7 +81,7 @@ final class RUD_Admin_Pages {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="card" style="padding:16px 20px">
 			<input type="hidden" name="action" value="rud_uvoz"><?php wp_nonce_field( 'rud_uvoz' ); ?>
 			<p><label for="rud_file"><strong>Datoteka</strong></label><br><input type="file" id="rud_file" name="rud_file" accept=".xlsx,.csv,.json" required></p>
-			<p><label><input type="checkbox" name="objavi" value="1"> Nove udruge odmah objavi (inače se spremaju kao nacrt za provjeru)</label></p>
+			<p><label><input type="checkbox" name="objavi" value="1"> Nove udruge objavljuju se odmah (inače se spremaju kao nacrt za provjeru)</label></p>
 			<p><label><input type="checkbox" name="brisi_prazno" value="1"> Prazna ćelija u tablici briše postojeći podatak (inače ga ostavlja)</label></p>
 			<p><button class="button button-primary">Prikaži pregled</button></p>
 		</form>
@@ -473,12 +473,12 @@ final class RUD_Admin_Pages {
 			</div>
 			<div class="card" style="padding:16px 20px">
 				<h2>Zapis aktivnosti</h2>
-				<p><label for="rud_log_mjeseci">Zapis aktivnosti čuvaj</label> <input type="number" id="rud_log_mjeseci" name="log_mjeseci" min="0" max="120" step="1" class="small-text" value="<?php echo (int) get_option( RUD_Log::OPT_MJESECI, 0 ); ?>"> mjeseci</p>
+				<p><label for="rud_log_mjeseci">Zapis aktivnosti čuva se</label> <input type="number" id="rud_log_mjeseci" name="log_mjeseci" min="0" max="120" step="1" class="small-text" value="<?php echo (int) get_option( RUD_Log::OPT_MJESECI, 0 ); ?>"> mjeseci</p>
 				<p class="description">0 znači zauvijek (zadano). Kad je broj veći od 0, zapisi stariji od toga svaki se dan brišu, a brisanje se upiše u zapis.</p>
 			</div>
 			<div class="card" style="padding:16px 20px">
 				<h2>Brisanje dodatka</h2>
-				<p><label><input type="checkbox" name="obrisi_pri_deinstalaciji" value="1" <?php checked( get_option( RUD_Uninstall::OPTION ) ); ?>> Pri brisanju dodatka obriši i sve podatke registra</label></p>
+				<p><label><input type="checkbox" name="obrisi_pri_deinstalaciji" value="1" <?php checked( get_option( RUD_Uninstall::OPTION ) ); ?>> Pri brisanju dodatka obrišu se i svi podaci registra</label></p>
 				<p class="description"><strong>Pažnja:</strong> ako je ovo uključeno, brisanje dodatka u WordPressu trajno briše sve udruge, šifrarnike, postavke, zapis aktivnosti i ulogu Urednik registra. Povratka nema, pa prije toga preuzmi potpuni izvoz. Slike u medijskoj biblioteci ostaju. Ako je isključeno (zadano), svi podaci ostaju u bazi i nakon brisanja dodatka.</p>
 			</div>
 			<p><button class="button button-primary">Spremi postavke</button></p>
