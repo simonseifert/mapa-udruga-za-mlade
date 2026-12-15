@@ -1,0 +1,100 @@
+REGISTAR UDRUGA ZA MLADE: LICENCE TREĆIH STRANA
+Dodatak "registar-udruga" verzija 0.1.2
+
+Dodatak je objavljen pod licencom GPL-2.0-or-later (zaglavlje registar-udruga.php).
+Dodatak ne uključuje PHP biblioteke trećih strana. Ispod su komponente koje su
+isporučene unutar mape dodatka. Verzije su utvrđene pregledom datoteka (zaglavlje
+biblioteke ili usporedba kontrolnog zbroja s objavljenim izdanjem na npm-u).
+
+------------------------------------------------------------------------------
+1. MapLibre GL JS 5.24.0
+   Datoteke: vendor/maplibre-gl.js, vendor/maplibre-gl.css
+   Licenca: BSD-3-Clause
+   Cjeloviti tekst: https://github.com/maplibre/maplibre-gl-js/blob/v5.24.0/LICENSE.txt
+   (poveznica je i u zaglavlju datoteke maplibre-gl.js)
+
+2. PMTiles (JavaScript, npm paket "pmtiles") 4.5.0
+   Datoteka: vendor/pmtiles.js
+   Licenca: BSD-3-Clause
+   Izvor: https://github.com/protomaps/PMTiles (mapa js)
+
+3. @protomaps/basemaps (stilovi karte) 5.7.2
+   Datoteka: vendor/basemaps.js
+   Licenca: BSD-3-Clause (autorska prava Protomaps LLC, Kelso Cartography).
+   Vizualni dizajn karte objavljen je pod CC0.
+   Izvor: https://github.com/protomaps/basemaps (LICENSE.md)
+   Obavijest o autorskim pravima iz BSD-3-Clause licence mora se zadržati.
+
+   Tekst licence BSD-3-Clause (za točke 1 do 3, uz autorska prava njihovih autora):
+   Redistribution and use in source and binary forms, with or without modification,
+   are permitted provided that the following conditions are met:
+   1. Redistributions of source code must retain the above copyright notice, this
+      list of conditions and the following disclaimer.
+   2. Redistributions in binary form must reproduce the above copyright notice, this
+      list of conditions and the following disclaimer in the documentation and/or
+      other materials provided with the distribution.
+   3. Neither the name of the copyright holder nor the names of its contributors may
+      be used to endorse or promote products derived from this software without
+      specific prior written permission.
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+   BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+   LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+   OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+   ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------------------------------------------------
+4. Inter 4.001 (latin i latin-ext, variabilna težina)
+   Datoteke: vendor/fonts/inter-latin-wght-normal.woff2,
+             vendor/fonts/inter-latin-ext-wght-normal.woff2
+   Autorska prava: 2016 The Inter Project Authors (https://github.com/rsms/inter)
+   Licenca: SIL Open Font License 1.1
+
+5. Cormorant Garamond 4.001 (latin, težine 300 i 700)
+   Datoteke: vendor/fonts/cormorant-garamond-latin-300-normal.woff2,
+             vendor/fonts/cormorant-garamond-latin-700-normal.woff2
+   Autorska prava: 2015 The Cormorant Project Authors
+   (github.com/CatharsisFonts/Cormorant)
+   Licenca: SIL Open Font License 1.1
+
+6. Archivo 2.001 (latin i latin-ext, variabilna širina)
+   Datoteke: vendor/fonts/archivo-latin-wdth-normal.woff2,
+             vendor/fonts/archivo-latin-ext-wdth-normal.woff2
+   Autorska prava: 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+   Licenca: SIL Open Font License 1.1
+   Napomena: isporučen, ali ga javna stranica trenutno ne koristi.
+
+7. Noto Sans (Regular, Medium, Italic), glifovi u PBF obliku
+   Mapa: basemap/fonts/ (generirano alatom font-maker, izvor: protomaps/basemaps-assets)
+   Licenca: SIL Open Font License 1.1
+   Izvor: https://github.com/protomaps/basemaps-assets (fonts/OFL.txt)
+
+   SIL Open Font License 1.1 (za točke 4 do 7), sažetak uvjeta: font se smije
+   slobodno koristiti, proučavati, mijenjati i distribuirati, uključujući ugrađivanje
+   u softver; ne smije se prodavati zasebno; obavijest o autorskim pravima i licenca
+   moraju ostati uz font; izmijenjene verzije ne smiju koristiti rezervirana imena
+   fonta; izvedeni fontovi ostaju pod istom licencom. Cjeloviti tekst:
+   https://openfontlicense.org
+
+8. Sprite karte (verzija v4)
+   Mapa: basemap/sprites/ (izvor: protomaps/basemaps-assets)
+   Licenca: MIT (izvedeno iz https://github.com/tangrams/icons)
+
+9. Podaci karte: OpenStreetMap
+   Datoteke: basemap/pgz.pmtiles, basemap/okolica.pmtiles
+   (Protomaps Basemap 4.15.2, izrađeno alatom Planetiler 0.10.2)
+   Licenca: Open Database License (ODbL) 1.0
+   Autorska prava: (c) OpenStreetMap contributors
+   OBVEZA: na karti mora biti vidljiva atribucija "© OpenStreetMap" s poveznicom na
+   https://www.openstreetmap.org/copyright. Dodatak je prikazuje; ne uklanjati.
+   Koordinate udruga dobivene geokodiranjem pri migraciji potječu iz podataka
+   OpenStreetMapa (Nominatim) i podliježu istoj obvezi atribucije.
+   Podloga sadrži i podatke Natural Earth (javno vlasništvo).
+
+------------------------------------------------------------------------------
+Komponente koje nisu isporučene u ovoj mapi, ali su preduvjet: WordPress
+(GPL-2.0-or-later), PHP i njegova proširenja.

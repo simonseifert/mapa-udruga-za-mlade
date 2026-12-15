@@ -1,0 +1,20 @@
+:root {
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-sky: #02b3f0;
+  --color-deep: #035dac;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-grey: #555555;
+  --color-mist: #e9f7fd;
+  --color-signal: #ffd60a;
+  --spacing-xs: 6px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 32px;
+  --spacing-xl: 56px;
+  --spacing-rule: 3px;
+  --rounded-none: 0px;
+  --rounded-pill: 999px;
+}
+

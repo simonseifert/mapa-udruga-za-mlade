@@ -1,0 +1,38 @@
+# Local dev only. Not for production. PHP 8.3 like the City's server.
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-dev
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes: [db:/var/lib/mysql]
+  wp:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ["127.0.0.1:8790:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-dev
+      WORDPRESS_CONFIG_EXTRA: "define('WP_ENVIRONMENT_TYPE','local');"
+    volumes:
+      - wp:/var/www/html
+      - ../registar-udruga:/var/www/html/wp-content/plugins/registar-udruga
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [db, wp]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-dev
+    volumes:
+      - wp:/var/www/html
+      - ../registar-udruga:/var/www/html/wp-content/plugins/registar-udruga
+    entrypoint: ["wp"]
+    profiles: [cli]
+volumes: {db: {}, wp: {}}

@@ -1,0 +1,5 @@
+# Kopira tools/build_plugin.py iz prototipa; ne uređivati ručno
+/public/app.html
+/vendor/
+/shared/
+/basemap/

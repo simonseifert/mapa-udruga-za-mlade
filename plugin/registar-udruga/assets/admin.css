@@ -1,0 +1,43 @@
+/* Administracija registra: boje i oblici javnog sučelja gdje WordPress to dopušta */
+.rud-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.rud-wide{grid-column:1/-1}
+@media (max-width:1100px){.rud-grid{grid-template-columns:1fr}}
+.rud-fs{border:0;margin:0;padding:0}
+.rud-fs legend,.rud-terms legend{font-size:14px;font-weight:600;padding:0;margin:8px 0 4px}
+.rud-fs label,.rud-row label{display:block;font-weight:600;margin-bottom:4px}
+.rud-fs p{margin:0 0 12px}
+.rud-fs select{min-width:240px}
+.rud-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+.rud-map{height:380px;border-radius:8px;border:1px solid #dcdcdc;margin:8px 0 12px;overflow:hidden}
+.rud-terms{border:0;margin:0 0 16px;padding:0}
+.rud-checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rud-checks label{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border-radius:8px;background:#e9f7fd;cursor:pointer;font-weight:500}
+.rud-checks label:has(:checked){background:#035dac;color:#fff}
+.rud-checks label.has-c:has(:checked){background:var(--c)}
+.rud-checks label:has(:disabled){opacity:.55;cursor:not-allowed}
+.rud-checks input{margin:0}
+.rud-logo img{max-width:120px;max-height:120px;display:block;border-radius:8px;border:1px solid #dcdcdc;margin-bottom:8px;background:#fff}
+.rud-miss{color:#8a2424}
+.rud-arch{border-top:1px solid #dcdcdc}
+.rud-arch label{display:block;margin-top:4px}
+.column-rud_karta{width:80px}.column-rud_mod{width:110px}
+.rud-page .card{max-width:none}
+.rud-table{border-collapse:collapse;width:100%;background:#fff}
+.rud-table th,.rud-table td{text-align:left;padding:8px 10px;border-bottom:1px solid #dcdcdc;vertical-align:top}
+.rud-table th{font-weight:600}
+.rud-table td.n,.rud-table th.n{text-align:right;font-variant-numeric:tabular-nums}
+.rud-tag{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:600;font-size:12px}
+.rud-tag.new{background:#e7f6ec;color:#14532d}.rud-tag.update{background:#e9f7fd;color:#024a8a}.rud-tag.same{background:#f0f0f1;color:#555}.rud-tag.skip{background:#fcf0e3;color:#7a3e00}
+.rud-chg{margin:4px 0 0;padding:0;list-style:none;font-size:12.5px;color:#333}
+.rud-chg del{color:#8a2424}.rud-chg ins{color:#14532d;text-decoration:none}
+.rud-stats{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 20px}
+.rud-stat{background:#fff;border:1px solid #dcdcdc;border-radius:12px;padding:14px 18px;min-width:160px}
+.rud-stat b{display:block;font-size:26px;line-height:1.2}
+.rud-dist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start;margin-bottom:8px}
+.rud-export-filters label{display:inline-block;margin:0 12px 8px 0}
+.rud-warn{color:#7a3e00}.rud-warn li{margin:0 0 4px}
+/* udruge: bez vidljivosti i datuma objave (registar ih ne koristi) */
+.post-type-udruga .misc-pub-visibility,.post-type-udruga .misc-pub-curtime,
+.post-type-udruga .inline-edit-date,
+.post-type-udruga .inline-edit-row .inline-edit-group:has(.inline-edit-password-input){display:none!important}
+.rud-boja-err{margin:8px 0 0}

@@ -1,0 +1,188 @@
+{
+ "podrucja": [
+  {
+   "key": "sport",
+   "label": "Sport"
+  },
+  {
+   "key": "kultura",
+   "label": "Kultura i umjetnost"
+  },
+  {
+   "key": "obrazovanje",
+   "label": "Obrazovanje"
+  },
+  {
+   "key": "znanost",
+   "label": "Znanost i istraživanje"
+  },
+  {
+   "key": "tehnika",
+   "label": "Tehnička kultura i informatika"
+  },
+  {
+   "key": "socijala",
+   "label": "Socijalna djelatnost"
+  },
+  {
+   "key": "zdravlje",
+   "label": "Zaštita zdravlja"
+  },
+  {
+   "key": "prava",
+   "label": "Ljudska prava"
+  },
+  {
+   "key": "demokracija",
+   "label": "Demokratska politička kultura"
+  },
+  {
+   "key": "medjunarodno",
+   "label": "Međunarodna suradnja"
+  },
+  {
+   "key": "okolis",
+   "label": "Zaštita okoliša i održivi razvoj"
+  },
+  {
+   "key": "gospodarstvo",
+   "label": "Gospodarstvo i poduzetništvo"
+  },
+  {
+   "key": "hobi",
+   "label": "Hobi i slobodno vrijeme"
+  },
+  {
+   "key": "ostalo",
+   "label": "Ostalo"
+  }
+ ],
+ "aktivnosti": [
+  {
+   "key": "edukacija",
+   "label": "Informiranje i edukacija"
+  },
+  {
+   "key": "slobodno",
+   "label": "Slobodno vrijeme i druženje"
+  },
+  {
+   "key": "natjecanja",
+   "label": "Treninzi i natjecanja"
+  },
+  {
+   "key": "kultura",
+   "label": "Kulturno-umjetnički programi"
+  },
+  {
+   "key": "volontiranje",
+   "label": "Volontiranje i aktivizam"
+  },
+  {
+   "key": "mobilnost",
+   "label": "Međunarodna suradnja i mobilnost"
+  },
+  {
+   "key": "podrska",
+   "label": "Savjetovanje i psihosocijalna podrška"
+  },
+  {
+   "key": "prevencija",
+   "label": "Prevencija"
+  },
+  {
+   "key": "inkluzija",
+   "label": "Rad s mladima s manje mogućnosti"
+  }
+ ],
+ "interesi": [
+  {
+   "key": "sport",
+   "label": "Sport i kretanje"
+  },
+  {
+   "key": "glazba",
+   "label": "Glazba"
+  },
+  {
+   "key": "ples",
+   "label": "Ples"
+  },
+  {
+   "key": "scena",
+   "label": "Gluma, film i scena"
+  },
+  {
+   "key": "dizajn",
+   "label": "Likovnost, dizajn i fotografija"
+  },
+  {
+   "key": "tech",
+   "label": "Tehnologija i znanost"
+  },
+  {
+   "key": "priroda",
+   "label": "Priroda i planinarenje"
+  },
+  {
+   "key": "putovanja",
+   "label": "Putovanja i razmjene"
+  },
+  {
+   "key": "pomaganje",
+   "label": "Pomaganje drugima"
+  },
+  {
+   "key": "aktivizam",
+   "label": "Aktivizam i ljudska prava"
+  },
+  {
+   "key": "karijera",
+   "label": "Poduzetništvo i karijera"
+  },
+  {
+   "key": "zdravlje",
+   "label": "Zdravlje i mentalno zdravlje"
+  }
+ ],
+ "skupine": [
+  {
+   "key": "djeca",
+   "label": "Djeca"
+  },
+  {
+   "key": "mladi",
+   "label": "Mladi"
+  },
+  {
+   "key": "teskoce",
+   "label": "Djeca i mladi s teškoćama u razvoju"
+  },
+  {
+   "key": "rizik",
+   "label": "Mladi u riziku i s manje mogućnosti"
+  },
+  {
+   "key": "odrasli",
+   "label": "Roditelji, volonteri i stručnjaci"
+  }
+ ],
+ "dobne": [
+  {
+   "key": "do14",
+   "label": "Do 14 godina"
+  },
+  {
+   "key": "15-18",
+   "label": "15 do 18"
+  },
+  {
+   "key": "19-24",
+   "label": "19 do 24"
+  },
+  {
+   "key": "25-30",
+   "label": "25 do 30"
+  }
+ ]
+}

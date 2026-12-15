@@ -1,0 +1,8 @@
+plugin/registar-udruga/public/app.html
+plugin/registar-udruga/vendor/
+plugin/registar-udruga/shared/
+plugin/registar-udruga/basemap/
+plugin/*.zip
+plugin/*.rudk
+prototype/basemap/*.pmtiles
+tools/basemap/out/
