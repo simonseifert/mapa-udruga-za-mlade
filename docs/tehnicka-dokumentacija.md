@@ -98,7 +98,7 @@ Statičkom provjerom `public/app.html`, `public/store-wp.js` i administracijske 
 | Odlazni HTTPS | samo za pretraživanje adrese u administraciji: `nominatim.openstreetmap.org:443`. Ako ga vatrozid blokira, sve ostalo radi, a urednik oznaku postavlja klikom na kartu | vidi 1.4 |
 | E-pošta (SMTP) | dodatku nije potrebna; potrebna je samo za WordPressove poruke (obnova lozinke, obavijesti novim korisnicima). Postavke SMTP-a Grada nisu poznate: `[SMTP poslužitelj, vrata i način prijave Grada]` | vidi 12.4 |
 | HTTPS | obavezan u produkciji (točka 9.1 zahtjeva); izdaje ga i obnavlja Grad | |
-| Kompresija | preporuka: uključiti `mod_deflate` (ili ekvivalent) za `application/json`; bez kompresije JSON ima oko 157 KB (izmjereno), s kompresijom oko 25 KB. Datoteke `.pmtiles` ne smiju se kompresirati ni prenositi preko posrednika koji uklanja Range | audit 07 |
+| Kompresija | nije potrebna na poslužitelju: od verzije 0.1.10 dodatak sam sažima stranicu i `/podaci` (gzip u PHP-u) i šalje unaprijed sažete skripte (`vendor/.htaccess`). `mod_deflate` ne smeta. Datoteke `.pmtiles` ne smiju se kompresirati ni prenositi preko posrednika koji uklanja Range | izmjereno 15. 12. 2026. |
 
 Ograničenje `upload_max_filesize` i `post_max_size` za dodatak nije bitno (instalacija ide preko SFTP-a), ali ograničava učitavanje fotografija i uvoz tablica (uvoz sam odbija datoteke veće od 10 MB).
 
